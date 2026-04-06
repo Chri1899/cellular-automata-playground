@@ -1,0 +1,4 @@
+output/
+.venv/
+
+src/__pycache__/
