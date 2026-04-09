@@ -4,6 +4,8 @@ from src.neighborhood.neighborhood import Neighborhood
 from src.simulation import Simulation
 from src.stepper.stepper import Stepper
 
+import csv
+
 
 class ExperimentRunner():
 
@@ -29,3 +31,18 @@ class ExperimentRunner():
             result[i] = rule_result
              
         return result
+
+    def export_csv(self, result: dict, filepath: str | None = None):
+        if not filepath:
+            filepath = "output/data/temp.csv"
+
+        with open(filepath, "w", newline="") as csvfile:
+            writer = csv.DictWriter(csvfile, fieldnames=["rule", "stability", "periodicity"])
+            writer.writeheader()
+
+            for rule_index, rule_result in result.items():
+                writer.writerow({
+                    "rule": rule_index,
+                    **rule_result
+                    })
+                
