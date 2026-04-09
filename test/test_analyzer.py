@@ -23,6 +23,7 @@ def main():
     test_is_periodic(simulation, analyzer)
     test_change_rate(simulation, analyzer)
     test_average_change_rate(simulation, analyzer)
+    test_local_entropy(simulation, analyzer)
 
 
 def test_living_cells(simulation, analyzer):
@@ -50,6 +51,9 @@ def test_change_rate(simulation: Simulation, analyzer: Analyzer):
 
 def test_average_change_rate(simulation: Simulation, analyzer: Analyzer):
     print(analyzer.average_change_rate(simulation.history))
+
+def test_local_entropy(simulation: Simulation, analyzer: Analyzer):
+    print(analyzer.local_entropy(simulation.history[0]))
 
 if __name__ == "__main__":
     main()

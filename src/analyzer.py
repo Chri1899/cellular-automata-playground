@@ -1,4 +1,5 @@
 from src.cell_space import CellSpace
+from math import log2
 
 
 class Analyzer:
@@ -73,5 +74,14 @@ class Analyzer:
             sum_rate += self.change_rate(history[i], history[i + 1])
 
         return round(sum_rate / (len(history) - 1), 2)
+
+    def local_entropy(self, generation: CellSpace):
+        living_cells = self.count_living_cells(generation) / generation.get_size()
+        dead_cells = 1 - living_cells 
+
+        if living_cells == 0 or dead_cells == 0:
+            return 0
+
+        return -living_cells * log2(living_cells) - dead_cells * log2(dead_cells)
 
 
