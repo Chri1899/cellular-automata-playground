@@ -9,7 +9,7 @@ from src.stepper.synchronous_stepper import SynchronousStepper
 def main():
     world = CellSpace(5)
     neighborhood = ToroidalNeighborhood(1)
-    rule = WolframRule(110)
+    rule = WolframRule(0)
     stepper = SynchronousStepper()
     simulation = Simulation(world, neighborhood, rule, stepper)
     analyzer = Analyzer()
@@ -19,6 +19,7 @@ def main():
 
     test_living_cells(simulation, analyzer)
     test_compare_generations(simulation, analyzer)
+    test_is_stable(simulation, analyzer)
 
 
 def test_living_cells(simulation, analyzer):
@@ -34,6 +35,9 @@ def test_compare_generations(simulation: Simulation, analyzer: Analyzer):
 
     for key, value in result.items():
         print(key, value)
+
+def test_is_stable(simulation: Simulation, analyzer: Analyzer):
+    print(analyzer.is_stable(simulation.history, 2))
 
 
 if __name__ == "__main__":

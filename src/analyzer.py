@@ -33,3 +33,21 @@ class Analyzer:
             result["different_cells"].append(i)
 
         return result
+
+    def is_stable(self, history: list, length):
+        if length > len(history):
+            raise ValueError("Not enough history to check stability")
+
+        for i in range(len(history) - length, len(history) - 1):
+            prev_gen = history[i]
+            next_gen = history[i + 1]
+
+            comparison = self.compare_generations(prev_gen, next_gen)
+            
+            if comparison["difference_count"] != 0:
+                return False
+
+        return True
+
+
+
