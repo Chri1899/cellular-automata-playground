@@ -21,6 +21,7 @@ def main():
     test_compare_generations(simulation, analyzer)
     test_is_stable(simulation, analyzer)
     test_is_periodic(simulation, analyzer)
+    test_change_rate(simulation, analyzer)
 
 
 def test_living_cells(simulation, analyzer):
@@ -43,6 +44,8 @@ def test_is_stable(simulation: Simulation, analyzer: Analyzer):
 def test_is_periodic(simulation: Simulation, analyzer: Analyzer):
     print(analyzer.is_periodic(simulation.history, 1, 1))
 
+def test_change_rate(simulation: Simulation, analyzer: Analyzer):
+    print(analyzer.change_rate(simulation.history[1], simulation.history[2]))
 
 if __name__ == "__main__":
     main()

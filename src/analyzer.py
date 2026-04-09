@@ -61,7 +61,7 @@ class Analyzer:
 
         return True
 
+    def change_rate(self, prev_generation: CellSpace, next_generation: CellSpace):
+        comparison = self.compare_generations(prev_generation, next_generation)
 
-
-
-
+        return comparison["difference_count"] / prev_generation.get_size() * 100
