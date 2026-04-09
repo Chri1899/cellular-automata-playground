@@ -17,9 +17,24 @@ def main():
 
     simulation.step(generations)
 
+    test_living_cells(simulation, analyzer)
+    test_compare_generations(simulation, analyzer)
+
+
+def test_living_cells(simulation, analyzer):
     for gen in simulation.history:
         print(gen.cells)
         print(analyzer.count_living_cells(gen))
+
+def test_compare_generations(simulation: Simulation, analyzer: Analyzer):
+    prev_gen = simulation.history[0]
+    next_gen = simulation.history[1]
+
+    result = analyzer.compare_generations(prev_gen, next_gen)
+
+    for key, value in result.items():
+        print(key, value)
+
 
 if __name__ == "__main__":
     main()

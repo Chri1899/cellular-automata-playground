@@ -13,3 +13,23 @@ class Analyzer:
                 living_count += 1
 
         return living_count
+
+    def compare_generations(self, prev_cell_space: CellSpace, new_cell_space: CellSpace):
+        result = dict()
+        result.setdefault("difference_count", 0)
+        result.setdefault("different_cells", list())
+
+        if prev_cell_space.get_size() != new_cell_space.get_size():
+            return result
+
+        for i in range(prev_cell_space.get_size()):
+            prev_cell = prev_cell_space.get_cell(i)
+            new_cell = new_cell_space.get_cell(i)
+
+            if (prev_cell == 1 and new_cell == 1) or (prev_cell == 0 and new_cell == 0):
+                continue
+
+            result["difference_count"] += 1
+            result["different_cells"].append(i)
+
+        return result
