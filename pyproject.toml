@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "A playground for cellular automata"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.10.8",
+]
 
 [build-system]
 requires = ["hatchling"]
