@@ -13,13 +13,14 @@ def main():
     stepper = SynchronousStepper()
     simulation = Simulation(world, neighborhood, rule, stepper)
     analyzer = Analyzer()
-    generations = 5
+    generations = 10
 
     simulation.step(generations)
 
     test_living_cells(simulation, analyzer)
     test_compare_generations(simulation, analyzer)
     test_is_stable(simulation, analyzer)
+    test_is_periodic(simulation, analyzer)
 
 
 def test_living_cells(simulation, analyzer):
@@ -38,6 +39,9 @@ def test_compare_generations(simulation: Simulation, analyzer: Analyzer):
 
 def test_is_stable(simulation: Simulation, analyzer: Analyzer):
     print(analyzer.is_stable(simulation.history, 2))
+
+def test_is_periodic(simulation: Simulation, analyzer: Analyzer):
+    print(analyzer.is_periodic(simulation.history, 1, 1))
 
 
 if __name__ == "__main__":

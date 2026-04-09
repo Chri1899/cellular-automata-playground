@@ -49,5 +49,19 @@ class Analyzer:
 
         return True
 
+    def is_periodic(self, history: list, start, period):
+        if start < 0 or start > len(history):
+            raise ValueError("Not enough history to check stability")
+
+        for i in range(start, len(history) - period):
+            comparison = self.compare_generations(history[i], history[i + period])
+
+            if comparison.get("difference_count") != 0:
+                return False
+
+        return True
+
+
+
 
 
