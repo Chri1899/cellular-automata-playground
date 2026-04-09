@@ -13,7 +13,7 @@ def main():
     stepper = SynchronousStepper()
     simulation = Simulation(world, neighborhood, rule, stepper)
     analyzer = Analyzer()
-    generations = 10
+    generations = 10 
 
     simulation.step(generations)
 
@@ -22,6 +22,7 @@ def main():
     test_is_stable(simulation, analyzer)
     test_is_periodic(simulation, analyzer)
     test_change_rate(simulation, analyzer)
+    test_average_change_rate(simulation, analyzer)
 
 
 def test_living_cells(simulation, analyzer):
@@ -46,6 +47,9 @@ def test_is_periodic(simulation: Simulation, analyzer: Analyzer):
 
 def test_change_rate(simulation: Simulation, analyzer: Analyzer):
     print(analyzer.change_rate(simulation.history[1], simulation.history[2]))
+
+def test_average_change_rate(simulation: Simulation, analyzer: Analyzer):
+    print(analyzer.average_change_rate(simulation.history))
 
 if __name__ == "__main__":
     main()

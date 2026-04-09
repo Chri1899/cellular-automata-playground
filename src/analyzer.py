@@ -65,3 +65,13 @@ class Analyzer:
         comparison = self.compare_generations(prev_generation, next_generation)
 
         return comparison["difference_count"] / prev_generation.get_size() * 100
+
+    def average_change_rate(self, history: list):
+        sum_rate = 0
+
+        for i in range(len(history) - 1):
+            sum_rate += self.change_rate(history[i], history[i + 1])
+
+        return round(sum_rate / (len(history) - 1), 2)
+
+
