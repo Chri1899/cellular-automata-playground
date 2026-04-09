@@ -18,3 +18,5 @@ class Simulation:
             next_generation = self.stepper.step(self.history[-1], self.neighborhood, self.rule)
             self.history.append(next_generation)
 
+    # TODO: Start,Stop, Pause, Reset methods
+
