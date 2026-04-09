@@ -19,7 +19,7 @@ def main():
 
     generations = 100
 
-    experiment_runner = ExperimentRunner(first_gen, neighborhood, stepper, generations, analyzer)
+    experiment_runner = ExperimentRunner(first_gen, neighborhood, stepper, generations, analyzer, "test")
     result = experiment_runner.run_experiment(rules)
 
     test_run_experiment_cli(experiment_runner, result)
@@ -36,7 +36,7 @@ def test_run_experiment_cli(experiment_runner: ExperimentRunner, result: dict):
             print(f"{key} : {value}")
 
 def test_export_csv(experiment_runner: ExperimentRunner, result: dict):
-    experiment_runner.export_csv(result, "output/data/test.csv")
+    experiment_runner.export_csv(result)
 
 if __name__ == "__main__":
     main()
